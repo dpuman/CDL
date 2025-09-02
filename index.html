@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Church-Based Development Leadership – Fall 2025 Schedule</title>
+<style>
+  :root{
+    --bg: #0f1221;
+    --card: #161a2b;
+    --ink: #eef2f8;
+    --muted: #b8c0d8;
+    --grid: #232844;
+
+    /* Category colors */
+    --gold: #f1c40f;       /* Faith story / Devotion */
+    --teal: #2bbbad;       /* Culture & Communication */
+    --plum: #8e44ad;       /* Diakonia */
+    --indigo: #5664f1;     /* Organisational Development (OD) */
+    --green: #2ecc71;      /* Leadership */
+    --slate: #8395a7;      /* Team Time / Prayer / Evaluation / Admin */
+    --coral: #ff6b6b;      /* Guests */
+  }
+
+  /* Base */
+  html, body {
+    background: linear-gradient(180deg, #0e1020 0%, #0b0d19 100%);
+    color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    line-height: 1.45;
+    margin: 0;
+    padding: 0;
+  }
+
+  .wrap {
+    max-width: 1100px;
+    margin: 24px auto 96px;
+    padding: 0 16px;
+  }
+
+  h1, h2, h3 {
+    margin: 0 0 12px;
+    letter-spacing: 0.2px;
+  }
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.1rem; color: var(--muted); font-weight: 600; }
+
+  .meta {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+  }
+
+  /* Legend */
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: 16px 0 22px;
+  }
+  .legend .chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--grid);
+    border-radius: 12px;
+    padding: 10px 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 42px;
+  }
+  .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 8px;
+    flex: 0 0 14px;
+  }
+  .chip .ico {
+    font-size: 1.05rem;
+    opacity: 0.95;
+  }
+  .chip .lbl {
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  /* Table container */
+  .table-card {
+    background: var(--card);
+    border: 1px solid var(--grid);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    background: #11152a;
+    color: var(--muted);
+    text-align: left;
+    letter-spacing: 0.3px;
+    font-weight: 600;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--grid);
+    z-index: 2;
+  }
+
+  tbody td {
+    padding: 12px 14px;
+    vertical-align: top;
+    border-bottom: 1px dashed rgba(255,255,255,0.08);
+    color: var(--ink);
+  }
+
+  tbody tr:hover {
+    background: rgba(255,255,255,0.03);
+  }
+
+  .wk {
+    width: 72px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .date {
+    width: 130px;
+    font-weight: 600;
+  }
+  .teach {
+    width: 210px;
+  }
+  .block {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    margin: 6px 6px 0 0;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    margin: 0 8px 8px 0;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    color: #0b0d19;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+
+  /* Category badges (backgrounds) */
+  .gold   { background: var(--gold); color: #0a0a05; }
+  .teal   { background: var(--teal); color: #061513; }
+  .plum   { background: var(--plum); color: #f7efff; }
+  .indigo { background: var(--indigo); color: #eef1ff; }
+  .green  { background: var(--green); color: #052010; }
+  .slate  { background: var(--slate); color: #0b0f12; }
+  .coral  { background: var(--coral); color: #2a0c0c; }
+
+  /* Icon bubble to the left of each badge */
+  .badge .ic, .block .ic {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.15);
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+
+  /* Session text */
+  .desc {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .teach { width: auto; }
+    .date { width: auto; }
+    table { font-size: 0.92rem; }
+    .wk { width: 56px; }
+    thead .teach { display: none; }
+    tbody .teach { display: none; }
+  }
+
+  @media print {
+    body { background: white; }
+    .wrap { margin: 0; }
+    .table-card { box-shadow: none; border-color: #bbb; }
+    thead th { background: #efefef; color: #222; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Church-Based Development Leadership – Fall 2025 Schedule</h1>
+    <div class="meta">
+      26 Aug – 4 Dec 2025 · Central African Time (CAT). Lessons: Tuesdays & Thursdays. Daily rhythm: 12:55 Check‑in · 13:00 Start · 13:05 Faith story/Devotion · 13:20–15:00 two lessons · 15:00 Break · 15:20–17:00 two lessons · 17:00 End.
+    </div>
+
+    <h2>Legend</h2>
+    <div class="legend">
+      <div class="chip"><span class="dot" style="background:var(--gold)"></span><span class="ico">🕊️</span><span class="lbl">Faith story / Devotion</span></div>
+      <div class="chip"><span class="dot" style="background:var(--teal)"></span><span class="ico">🌍</span><span class="lbl">Culture & Communication</span></div>
+      <div class="chip"><span class="dot" style="background:var(--plum)"></span><span class="ico">❤️</span><span class="lbl">Diakonia</span></div>
+      <div class="chip"><span class="dot" style="background:var(--indigo)"></span><span class="ico">🏛️</span><span class="lbl">Organisational Development</span></div>
+      <div class="chip"><span class="dot" style="background:var(--green)"></span><span class="ico">🧭</span><span class="lbl">Leadership</span></div>
+      <div class="chip"><span class="dot" style="background:var(--slate)"></span><span class="ico">🗓️</span><span class="lbl">Team Time / Prayer / Evaluation</span></div>
+      <div class="chip"><span class="dot" style="background:var(--coral)"></span><span class="ico">🎤</span><span class="lbl">Guest / Special</span></div>
+    </div>
+
+    <div class="table-card">
+      <table aria-describedby="schedule">
+        <thead>
+          <tr>
+            <th class="wk">Week</th>
+            <th class="date">Date</th>
+            <th class="teach">Teacher(s)</th>
+            <th>Sessions (color-coded with icons)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Week 35 -->
+          <tr>
+            <td class="wk">W35</td>
+            <td class="date">Tue 26 Aug</td>
+            <td class="teach">Lisbeth, JN, BK, JF, HSP</td>
+            <td>
+              <span class="badge slate"><span class="ic">🗓️</span><span class="desc">Course Introduction (all stakeholders)</span></span>
+              <span class="badge slate"><span class="ic">🗓️</span><span class="desc">Semester Introduction (Lisbeth)</span></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="wk">W35</td>
+            <td class="date">Thu 28 Aug</td>
+            <td class="teach">Benjamin, Johannes</td>
+            <td>
+              <span class="badge gold"><span class="ic">🕊️</span><span class="desc">Faith story: Benjamin</span></span>
+              <span class="badge plum"><span class="ic">❤️</span><span class="desc">Diakonia 1 – What is diakonia?</span></span>
+              <span class="badge indigo"><span class="ic">🏛️</span><span class="desc">Study Techniques 1 – Intro</span></span>
+            </td>
+          </tr>
+
+          <!-- Week 36 -->
+          <tr>
+            <td class="wk">W36</td>
+            <td class="date">Tue 2 Sep</td>
+            <td class="teach">Lisbeth</td>
+            <td>
+              <span class="badge gold"><span class="ic">🕊️</span><span class="desc">Faith story: Lisbeth</span></span>
+              <span class="badge teal"><span class="ic">🌍</span><span class="desc">C&amp;C 1 – Intercultural communication: Denmark &amp; Danes</span></span>
+              <span class="badge slate"><span class="ic">🗓️</span><span class="desc">Team Time 1</span></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="wk">W36</td>
+            <td class="date">Thu 4 Sep</td>
+            <td class="teach">Benjamin, Johannes</td>
+            <td>
+              <span class="badge gold"><span class="ic">🕊️</span><span class="desc">Faith story: Mela</span></span>
+              <span class="badge plum"><span class="ic">❤️</span><span class="desc">Diakonia 2 – The identity of diakonia</span></span>
+              <span class="badge indigo"><span class="ic">🏛️</span><span class="desc">Study Techniques 2 – IT security &amp; Wise on Web</span></span>
+            </td>
+          </tr>
+
+          <!-- Week 37 -->
+          <tr>
+            <td class="wk">W37</td>
+            <td class="date">Tue 9 Sep</td>
+            <td class="teach">Lisbeth</td>
+            <td>
+              <span class="badge gold"><span class="ic">🕊️</span><span class="desc">Faith story: Jotham</span></span>
+              <span class="badge teal"><span class="ic">🌍</span><span class="desc">C&amp;C 2 – The Culture Map</span></span>
+              <span class="badge teal"><span class="ic">🌍</span><span class="desc">C&amp;C 3 – Non-violent communication (Giraffe language)</span></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="wk">W37</td>
+            <td class="date">Wed 10 Sep</td>
+            <td class="teach">Lisbeth</td>
+            <td>
+              <span class="badge slate"><span class="ic">🗓️</span><span class="desc">Individual talks</span></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="wk">W37</td>
+            <td class="date">Thu 11 Sep</td>
+            <td class="teach">Benjamin, Johannes</td>
+            <td>
+              <span class="badge gold"><span class="ic">🕊️</span><span class="desc">Faith story: Rana</span></span>
+              <span class="badge plum"><span class="ic">❤️</span><span class="desc">Diakonia 3 – The identity of diakonia</span></span>
+              <span class="badge indigo"><span class="ic">🏛️</span><span class="desc">OD 1 – Development in a global context</span></span>
+            </td>
+          </tr>
+
+          <!-- Week 38 -->
+          <tr>
+            <td class="wk">W38</td>
+            <td class="date">Tue 16 Sep</td>
+            <td class="teach">Lisbeth, Guests</td>
+            <td>
+              <span class="badge teal"><span class="ic">🌍</span><span class="desc">C&amp;C 4 – Interfaith: Islam &amp; Christianity</span></span>
+              <span class="badge coral"><span class="ic">🎤</span><span class="desc">House of Peace – Margrethe Vestergaard + Shaymaa? (Host LP)</span></span>
+              <span class="badge teal"><span class="ic">🌍</span><span class="desc">C&amp;C 5 – Dialogue between Christians &amp; Muslims</span></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="wk">W38</td>
+            <td class="date">Wed 17 Sep</td>
+            <td class="teach">Lisbeth</td>
+            <td><span class="badge slate"><span class="ic">🗓️</span><span class="desc">Individual talks</span></span></td>
+          </tr>
+          <tr>
+            <td class="wk">W38</td>
+            <td class="date">Thu 18 Sep</td>
+            <td class="teach">Benjamin, Johannes</td>
+            <td>
+              <span class="badge gold"><span class="ic">🕊️</span><span class="desc">Faith story: Tesfaye</span></span>
+              <span class="badge plum"><span class="ic">❤️</span><span class="desc">Diakonia 4 – History of diakonia</span></span>
+              <span class="badge indigo"><span class="ic">🏛️</span><span class="desc">OD 2 – What is Organisational Development?</span></span>
+            </td>
+          </tr>
+
+          <!-- Week 39 -->
+          <tr>
+            <td class="wk">W39</td>
+            <td class="date">Tue 23 Sep</td>
+            <td class="teach">Lisbeth</td>
+            <td>
+              <span class="badge slate"><span class="ic">🗓️</span><span class="desc">Team Prayer</span></span>
+              <span class="badge teal"><span class="ic">🌍</span><span class="desc">C&amp;C 6 – Faith-based reconciliation &amp; peace processes</span></span>
+              <span class="badge teal"><span class="ic">🌍</span><span class="desc">C&amp;C 7 – Communication with an audience 1</span></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="wk">W39</td>
+            <td class="date">Thu 25 Sep</td>
+            <td class="teach">Benjamin, Johannes</td>
+            <td>
+              <span class="badge gold"><span class="ic">🕊️</span><span class="desc">Faith story: Alemayehu</span></span>
+              <span class="badge plum"><span class="ic">❤️</span><span class="desc">Diakonia 5 – Context &amp; spirituality of diakonia</span></span>
+              <span class="badge indigo"><span class="ic">🏛️</span><span class="desc">OD 3 – Development phases; Vision, Mission, Strategy; Purpose check</span></span>
+            </td>
+          </tr>
+
+          <!-- Week 40 -->
+          <tr>
+            <td class="wk">W40</td>
+            <td class="date">Tue 30 Sep</td>
+            <td class="teach">Lisbeth, Guest</td>
+            <td>
+              <span class="badge coral"><span class="ic">🎤</span><span class="desc">Guest: Karin Kjærgaard – Anti–human trafficking (Nigeria &amp; Denmark)</span></span>
+              <span class="badge teal"><span class="ic">🌍</span><span class="desc">C&amp;C 8 – Communication with an audience 2</span></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="wk">W40</td>
+            <td class="date">Thu 2 Oct</td>
+            <td class="teach">Benjamin, Johannes</td>
+            <td>
+              <span class="badge gold"><span class="ic">🕊️</span><span class="desc">Faith story: Alga</span></span>
+              <span class="badge plum"><span class="ic">❤️</span><span class="desc">Diakonia 6 – Purpose &amp; expression of diakonia</span></span>
+              <span class="badge indigo"><span class="ic">🏛️</span><span class="desc">OD 4 – Partnership; values &amp; vision; stakeholder analysis</span></span>
+            </td>
+          </tr>
+
+          <!-- Week 41 -->
+          <tr>
+            <td class="wk">W41</td>
+            <td class="date">Tue 7 Oct</td>
+            <td class="teach">Lisbeth</td>
+            <td>
+              <span class="badge gold"><span class="ic">🕊️</span><span class="desc">Devotion: Lisbeth</span></span>
+              <span class="badge teal"><span class="ic">🌍</span><span class="desc">C&amp;C 9 – Present your work: power pose, persuasion</span></span>
+              <span class="badge teal"><span class="ic">🌍</span><span class="desc">C&amp;C 10 – Present your work: power pose, persuasion</span></span>
+              <span class="block slate"><span class="ic">🗓️</span><span class="desc">Note: Send C&amp;C reflections Tue or by Wed 8 Oct</span></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="wk">W41</td>
+            <td class="date">Thu 9 Oct</td>
+            <td class="teach">Johannes</td>
+            <td>
+              <span class="badge gold"><span class="ic">🕊️</span><span class="desc">Faith story: Johannes</span></span>
+              <span class="badge indigo"><span class="ic">🏛️</span><span class="desc">OD 5 – Partnership: change; strategic planning; learning organisation</span></span>
+              <span class="badge indigo"><span class="ic">🏛️</span><span class="desc">OD 6 – Decision making; objectives &amp; action plan; volunteers</span></span>
+            </td>
+          </tr>
+
+          <!-- Week 42 -->
+          <tr>
+            <td class="wk">W42</td>
+            <td class="date">Tue 14 Oct</td>
+            <td class="teach">Lisbeth</td>
+            <td>
+              <span class="badge gold"><span class="ic">🕊️</span><span class="desc">Faith story: Dorothy</span></span>
+              <span class="badge green"><span class="ic">🧭</span><span class="desc">Leadership 1 – Intro &amp; serving attitude</span></span>
+              <span class="badge slate"><span class="ic">🗓️</span><span class="desc">Team Time 2</span></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="wk">W42</td>
+            <td class="date">Thu 16 Oct</td>
+            <td class="teach">Lisbeth, Johannes</td>
+            <td>
+              <span class="badge slate"><span class="ic">🗓️</span><span class="desc">Team Prayer</span></span>
+              <span class="badge green"><span class="ic">🧭</span><span class="desc">Leadership 2 – Mentoring &amp; coaching</span></span>
+              <span class="badge indigo"><span class="ic">🏛️</span><span class="desc">OD 7 – The effective meeting</span></span>
+            </td>
+          </tr>
+
+          <!-- Week 43 -->
+          <tr>
+            <td class="wk">W43</td>
+            <td class="date">Tue 21 Oct</td>
+            <td class="teach">Lisbeth</td>
+            <td>
+              <span class="badge gold"><span class="ic">🕊️</span><span class="desc">Faith story: Isaac</span></span>
+              <span class="badge green"><span class="ic">🧭</span><span class="desc">Leadership 3 – Teamwork &amp; Social Capital</span></span>
+              <span class="badge green"><span class="ic">🧭</span><span class="desc">Leadership 4 – Handling conflicts 1</span></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="wk">W43</td>
+            <td class="date">Thu 23 Oct</td>
+            <td class="teach">Lisbeth, JN, BK, Johannes</td>
+            <td>
+              <span class="badge slate"><span class="ic">🗓️</span><span class="desc">Team Time 3 – CDL International Reunion</span></span>
+              <span class="badge indigo"><span class="ic">🏛️</span><span class="desc">OD 8 – Credibility &amp; accountability</span></span>
+            </td>
+          </tr>
+
+          <!-- Week 44 -->
+          <tr>
+            <td class="wk">W44</td>
+            <td class="date">Tue 28 Oct</td>
+            <td class="teach">Lisbeth, Guest</td>
+            <td>
+              <span class="badge gold"><span class="ic">🕊️</span><span class="desc">Faith story: Diana</span></span>
+              <span class="badge green"><span class="ic">🧭</span><span class="desc">Leadership 5 – Handling conflicts 2</span></span>
+              <span class="badge coral"><span class="ic">🎤</span><span class="desc">Guest: Emil Engel Handskemager – Rehabilitating ex‑prisoners</span></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="wk">W44</td>
+            <td class="date">Thu 30 Oct</td>
+            <td class="teach">Lisbeth</td>
+            <td>
+              <span class="badge slate"><span class="ic">🗓️</span><span class="desc">No Faith story</span></span>
+              <span class="badge green"><span class="ic">🧭</span><span class="desc">Leadership 6 – “Pay it forward” (film): generosity &amp; forgiveness</span></span>
+              <span class="badge slate"><span class="ic">🗓️</span><span class="desc">Team Time</span></span>
+            </td>
+          </tr>
+
+          <!-- Week 45 -->
+          <tr>
+            <td class="wk">W45</td>
+            <td class="date">Tue 4 Nov</td>
+            <td class="teach">Lisbeth</td>
+            <td>
+              <span class="badge gold"><span class="ic">🕊️</span><span class="desc">Devotion: Lisbeth</span></span>
+              <span class="badge green"><span class="ic">🧭</span><span class="desc">Leadership 7 – Strengths-based leadership: motivational gifts</span></span>
+              <span class="badge green"><span class="ic">🧭</span><span class="desc">Leadership 8 – Strengths-based leadership: colour profile</span></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="wk">W45</td>
+            <td class="date">Thu 6 Nov</td>
+            <td class="teach">Lisbeth, Johannes</td>
+            <td>
+              <span class="badge gold"><span class="ic">🕊️</span><span class="desc">Faith story: Dipankar</span></span>
+              <span class="badge green"><span class="ic">🧭</span><span class="desc">Leadership 9 – Skills, styles &amp; roles</span></span>
+              <span class="badge indigo"><span class="ic">🏛️</span><span class="desc">OD 9 – Learning organisation; transformation &amp; participation</span></span>
+            </td>
+          </tr>
+
+          <!-- Week 46 -->
+          <tr>
+            <td class="wk">W46</td>
+            <td class="date">Tue 11 Nov</td>
+            <td class="teach">Lisbeth</td>
+            <td>
+              <span class="badge gold"><span class="ic">🕊️</span><span class="desc">Faith story: Kolpona</span></span>
+              <span class="badge green"><span class="ic">🧭</span><span class="desc">Leadership 10 – Development &amp; feedback</span></span>
+              <span class="badge green"><span class="ic">🧭</span><span class="desc">Leadership 11 – Development &amp; feedback</span></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="wk">W46</td>
+            <td class="date">Thu 13 Nov</td>
+            <td class="teach">Lisbeth, Johannes</td>
+            <td>
+              <span class="badge slate"><span class="ic">🗓️</span><span class="desc">No Faith story</span></span>
+              <span class="badge green"><span class="ic">🧭</span><span class="desc">Leadership 12 – Leadership based on values</span></span>
+              <span class="badge indigo"><span class="ic">🏛️</span><span class="desc">OD 10 – SWOT, Context, Force Field analyses</span></span>
+            </td>
+          </tr>
+
+          <!-- Week 47 -->
+          <tr>
+            <td class="wk">W47</td>
+            <td class="date">Tue 18 Nov</td>
+            <td class="teach">Lisbeth</td>
+            <td>
+              <span class="badge gold"><span class="ic">🕊️</span><span class="desc">Faith story: Basil</span></span>
+              <span class="badge green"><span class="ic">🧭</span><span class="desc">Leadership 13 – The personal life of a leader</span></span>
+              <span class="badge green"><span class="ic">🧭</span><span class="desc">Leadership 14 – Personal life + evaluation</span></span>
+              <span class="block slate"><span class="ic">🗓️</span><span class="desc">Note: Send Leadership reflections Tue or by Wed 19 Nov</span></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="wk">W47</td>
+            <td class="date">Thu 20 Nov</td>
+            <td class="teach">Johannes</td>
+            <td>
+              <span class="badge gold"><span class="ic">🕊️</span><span class="desc">Faith story: Riziki</span></span>
+              <span class="badge indigo"><span class="ic">🏛️</span><span class="desc">OD 11 – Appreciative Inquiry</span></span>
+              <span class="badge indigo"><span class="ic">🏛️</span><span class="desc">OD 12 – Octagon analysis</span></span>
+            </td>
+          </tr>
+
+          <!-- Week 48 -->
+          <tr>
+            <td class="wk">W48</td>
+            <td class="date">Tue 25 Nov</td>
+            <td class="teach">Lisbeth</td>
+            <td>
+              <span class="badge gold"><span class="ic">🕊️</span><span class="desc">Faith story: Amina</span></span>
+              <span class="badge green"><span class="ic">🧭</span><span class="desc">Leadership 15 – Psychology of Power; PSEAH</span></span>
+              <span class="badge slate"><span class="ic">🗓️</span><span class="desc">Semester Evaluation – Online survey</span></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="wk">W48</td>
+            <td class="date">Wed 26 Nov</td>
+            <td class="teach">—</td>
+            <td><span class="badge slate"><span class="ic">🗓️</span><span class="desc">Fill in Semester Evaluation (if absent Tue)</span></span></td>
+          </tr>
+          <tr>
+            <td class="wk">W48</td>
+            <td class="date">Thu 27 Nov</td>
+            <td class="teach">Johannes</td>
+            <td>
+              <span class="badge gold"><span class="ic">🕊️</span><span class="desc">Devotion: Johannes</span></span>
+              <span class="badge indigo"><span class="ic">🏛️</span><span class="desc">OD 13 – Analyse your organisation (cases)</span></span>
+              <span class="badge indigo"><span class="ic">🏛️</span><span class="desc">OD 14 – Monitoring, Evaluation &amp; Learning (MEL)</span></span>
+            </td>
+          </tr>
+
+          <!-- Week 49 -->
+          <tr>
+            <td class="wk">W49</td>
+            <td class="date">Tue 2 Dec</td>
+            <td class="teach">Lisbeth, Johannes</td>
+            <td>
+              <span class="badge slate"><span class="ic">🗓️</span><span class="desc">Team Prayer</span></span>
+              <span class="badge slate"><span class="ic">🗓️</span><span class="desc">Semester Evaluation</span></span>
+              <span class="badge indigo"><span class="ic">🏛️</span><span class="desc">OD 15 – Ideas to bring back; OD evaluation</span></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="wk">W49</td>
+            <td class="date">Wed 3 Dec</td>
+            <td class="teach">Lisbeth</td>
+            <td><span class="badge slate"><span class="ic">🗓️</span><span class="desc">Individual evaluation talks</span></span></td>
+          </tr>
+          <tr>
+            <td class="wk">W49</td>
+            <td class="date">Thu 4 Dec</td>
+            <td class="teach">Lisbeth, JN, BK, JF, HSP</td>
+            <td>
+              <span class="badge slate"><span class="ic">🗓️</span><span class="desc">Fall Semester Celebration (students, teachers, partners, funders)</span></span>
+              <span class="badge slate"><span class="ic">🗓️</span><span class="desc">Team Time 5 – Screenshot photo</span></span>
+            </td>
+          </tr>
+          <tr>
+            <td class="wk">W49</td>
+            <td class="date">Fri 5 Dec</td>
+            <td class="teach">Lisbeth</td>
+            <td><span class="badge slate"><span class="ic">🗓️</span><span class="desc">Individual evaluation talks</span></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="meta" style="margin-top:12px">
+      Icons: 🕊️ Faith/Devotion · 🌍 C&amp;C · ❤️ Diakonia · 🏛️ OD · 🧭 Leadership · 🗓️ Team/Admin · 🎤 Guest
+    </p>
+  </div>
+</body>
+</html>
+
